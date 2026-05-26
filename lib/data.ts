@@ -25,6 +25,6 @@ export async function getHomeData() {
   return {
     photos: SCENERY_PHOTOS,
     avatarUrl: publicAssetUrl("/avatar/me.png"),
-    devUrl: publicAssetUrl("/avatar/dev.jfif"),
+    devUrl: publicAssetUrl("/avatar/dev.png"),
   };
 }
