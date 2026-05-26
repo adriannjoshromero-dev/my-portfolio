@@ -69,6 +69,8 @@ export interface DockIconProps {
   props?: PropsWithChildren;
   tooltip?: string;
   url: string;
+  /** When true, the icon is shown but not clickable (no navigation). */
+  disabled?: boolean;
 }
 
 const DockIcon = ({
@@ -80,6 +82,7 @@ const DockIcon = ({
   children,
   tooltip,
   url,
+  disabled = false,
   ...props
 }: DockIconProps) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -102,21 +105,36 @@ const DockIcon = ({
     damping: 12,
   });
 
+  const iconShell = (
+    <motion.div
+      ref={ref}
+      aria-disabled={disabled ? true : undefined}
+      className={cn(
+        "flex aspect-square items-center justify-center rounded-full bg-midnight border-2 border-transparent dark:border-knight dark:bg-darkBg",
+        disabled
+          ? "cursor-not-allowed opacity-45 pointer-events-none"
+          : "cursor-pointer",
+        className,
+      )}
+      style={{ width }}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+
   return (
-    <Tooltip content={tooltip} placement="bottom">
-      <Link isExternal color="foreground" href={url}>
-        <motion.div
-          ref={ref}
-          className={cn(
-            "flex aspect-square cursor-pointer items-center justify-center rounded-full bg-midnight border-2 border-transparent dark:border-knight dark:bg-darkBg",
-            className,
-          )}
-          style={{ width }}
-          {...props}
-        >
-          {children}
-        </motion.div>
-      </Link>
+    <Tooltip
+      content={disabled ? `${tooltip} (disabled)` : tooltip}
+      placement="bottom"
+    >
+      {disabled ? (
+        iconShell
+      ) : (
+        <Link isExternal color="foreground" href={url}>
+          {iconShell}
+        </Link>
+      )}
     </Tooltip>
   );
 };

@@ -47,7 +47,7 @@ const MiniPic = ({ onClick, showOverlay = false }: MiniPicProps) => {
           img: "w-full h-full object-contain",
         }}
         radius="none"
-        src="mini.png"
+        src="/mini.png"
       />
       {showOverlay && (
         <div className="absolute inset-0 flex items-end justify-center pb-4 z-10 pointer-events-none">

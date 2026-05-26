@@ -5,18 +5,15 @@ const nextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    localPatterns: [
+      {
+        pathname: "/**",
+      },
+    ],
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
-      },
-      {
-        protocol: "https",
         hostname: "raw.githubusercontent.com",
-      },
-      {
-        protocol: "https",
-        hostname: "www.notion.so",
       },
     ],
   },

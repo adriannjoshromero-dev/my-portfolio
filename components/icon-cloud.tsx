@@ -10,6 +10,8 @@ import {
   SimpleIcon,
 } from "react-icon-cloud";
 
+import { iconColorOverrides } from "@/config/icons";
+
 export const cloudProps: Omit<ICloud, "children"> = {
   containerProps: {
     style: {
@@ -39,9 +41,11 @@ export const renderCustomIcon = (icon: SimpleIcon, theme: string) => {
   const bgHex = theme === "light" ? "#f3f2ef" : "#080510";
   const fallbackHex = theme === "light" ? "#6e6e73" : "#ffffff";
   const minContrastRatio = theme === "dark" ? 2 : 1.2;
+  const hexOverride = iconColorOverrides[icon.slug];
+  const iconToRender = hexOverride ? { ...icon, hex: hexOverride } : icon;
 
   return renderSimpleIcon({
-    icon,
+    icon: iconToRender,
     bgHex,
     fallbackHex,
     minContrastRatio,

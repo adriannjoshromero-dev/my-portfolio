@@ -69,7 +69,7 @@ const CardStack: React.FC<CardStackProps> = ({ photos }) => {
           onMouseDown={(e) => e.stopPropagation()}
         >
           <BlurImage
-            alt="Card image"
+            alt={`Scenery photo ${card.id + 1}`}
             className="object-cover w-[80%] mx-auto md:w-full rounded-2xl aspect-video"
             containerClassName="rounded-2xl"
             height={200}

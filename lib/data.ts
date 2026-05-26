@@ -1,44 +1,30 @@
-import { cache } from "react";
-import { ref, getDownloadURL, listAll } from "firebase/storage";
+import { statSync } from "fs";
+import path from "path";
 
-import { storage } from "@/firebase/firebase";
+/** Bust Next.js Image / browser cache when a file under public/ is replaced. */
+function publicAssetUrl(publicPath: string): string {
+  const filePath = path.join(
+    process.cwd(),
+    "public",
+    publicPath.replace(/^\//, ""),
+  );
 
-// Use React cache to dedupe requests within a single render pass
-export const getHomeData = cache(async () => {
-  const paths = {
-    photos: "photos",
-    avatar: "avatar/eric.jpg",
-    dog: "avatar/dog.jpg",
-    action: "projects/secondself.jpg",
-    webagent: "projects/webagent.jpg",
-    chatbot: "projects/chatbot.jpg",
-    paper: "projects/paper.jpg",
-  };
+  try {
+    const { mtimeMs } = statSync(filePath);
+    return `${publicPath}?v=${Math.floor(mtimeMs)}`;
+  } catch {
+    return publicPath;
+  }
+}
 
-  const allPaths = [
-    paths.avatar,
-    paths.dog,
-    paths.action,
-    paths.webagent,
-    paths.chatbot,
-    paths.paper,
-  ];
+const SCENERY_PHOTOS = Array.from({ length: 6 }, (_, i) =>
+  publicAssetUrl(`/scenery/ph/scene${i + 1}.jpg`),
+);
 
-  // Parallel data fetching - initiate all requests at once
-  const [photosResult, ...urlResults] = await Promise.all([
-    listAll(ref(storage, paths.photos)).then((res) =>
-      Promise.all(res.items.map((item) => getDownloadURL(item))),
-    ),
-    ...allPaths.map((p) => getDownloadURL(ref(storage, p))),
-  ]);
-
+export async function getHomeData() {
   return {
-    photos: photosResult,
-    avatarUrl: urlResults[0],
-    dogUrl: urlResults[1],
-    actionImageUrl: urlResults[2],
-    webagentUrl: urlResults[3],
-    chatbotUrl: urlResults[4],
-    paperUrl: urlResults[5],
+    photos: SCENERY_PHOTOS,
+    avatarUrl: publicAssetUrl("/avatar/me.png"),
+    devUrl: publicAssetUrl("/avatar/dev.jfif"),
   };
-});
+}

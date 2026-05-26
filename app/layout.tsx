@@ -74,24 +74,9 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
-      name: "Eric Wu",
-      alternateName: "Chengxiang Wu",
+      name: siteConfig.author,
       url: siteConfig.url,
-      jobTitle: "Software Development Engineer",
-      worksFor: {
-        "@type": "Organization",
-        name: "Amazon Web Services",
-      },
-      alumniOf: [
-        {
-          "@type": "CollegeOrUniversity",
-          name: "University of California, Los Angeles",
-        },
-        {
-          "@type": "CollegeOrUniversity",
-          name: "Purdue University",
-        },
-      ],
+      jobTitle: "Full Stack Developer",
       sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
     },
   ],

@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
 
+import { siteConfig } from "@/config/site";
+
 export const runtime = "edge";
-export const alt = "Eric Wu - Full Stack Developer & Data Scientist";
+export const alt = `${siteConfig.author} - Portfolio`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,14 +32,15 @@ export default function Image() {
         >
           <h1
             style={{
-              fontSize: 72,
+              fontSize: 64,
               fontWeight: 700,
               color: "#ffffff",
               margin: 0,
               letterSpacing: "-0.02em",
+              textAlign: "center",
             }}
           >
-            Eric Wu
+            {siteConfig.author}
           </h1>
           <p
             style={{
@@ -47,7 +50,7 @@ export default function Image() {
               letterSpacing: "0.05em",
             }}
           >
-            Full Stack Developer & Data Scientist
+            Full Stack Developer
           </p>
           <p
             style={{
@@ -57,7 +60,7 @@ export default function Image() {
               marginTop: "8px",
             }}
           >
-            ericwu.me
+            Wowfolio
           </p>
         </div>
       </div>

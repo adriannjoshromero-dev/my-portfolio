@@ -1,33 +1,21 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "Eric Wu | Chengxiang Wu - Full Stack Developer & Data Scientist",
+  name: "Adriann Josh Romero | Wowfolio",
   description:
-    "Personal website and portfolio of Eric Wu (Chengxiang Wu) - Full Stack Developer and Data Scientist at AWS. Explore my projects, blog, and technical insights on AI, agentic systems, and generative UI.",
-  url: "https://ericwu.me",
+    "Personal portfolio of Adriann Josh Romero — full stack developer and software engineer.",
+  url: "https://adriannjoshromero.com",
   keywords: [
-    "Eric Wu",
-    "Chengxiang Wu",
+    "Adriann Josh Romero",
     "Full Stack Developer",
-    "Data Scientist",
     "Software Engineer",
-    "AWS",
-    "AI Engineer",
-    "Agentic Systems",
-    "Generative UI",
     "Portfolio",
-    "Blog",
-    "UCLA",
-    "Purdue",
+    "Wowfolio",
   ],
-  author: "Eric Wu",
+  author: "Adriann Josh Romero",
   links: {
-    github: "https://github.com/itsEricWu",
-    linkedin: "https://www.linkedin.com/in/chengxiang-wu/",
-    email: "mailto:cxwu00@gmail.com",
+    github: "https://github.com/adriannjoshromero",
+    linkedin: "https://www.linkedin.com/in/adriannjoshromero/",
+    email: "mailto:adriannjoshromero@gmail.com",
   },
-};
-
-export const notionBlogConfig = {
-  blogParentId: "657c8581-4fda-455d-b940-a8fdbf47fd3f",
 };
